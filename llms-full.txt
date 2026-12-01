@@ -2066,7 +2066,7 @@ The API guides section opens with a dated line, "Checked against the live API on
 
 ##### Optional, used on purpose
 
-Our Optional section holds the IP registry, the agency and the SEO practice. They are real pages, but they are not what a developer asking about endpoints needs. Filing them under Optional keeps the core list short without hiding anything.
+Our Optional section holds the [IP registry](https://registry.suedeai.ai/), the agency and the SEO practice. They are real pages, but they are not what a developer asking about endpoints needs. Filing them under Optional keeps the core list short without hiding anything.
 
 #### The guards that keep it current
 

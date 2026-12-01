@@ -347,7 +347,7 @@
       <h3>A dated section header</h3>
       <p>The API guides section opens with a dated line, "Checked against the live API on 2026-10-11", and then names where the prices come from. The date tells a reader how fresh the prices are, and it gives us a single line to update when we recheck. Undated numbers in an index file are how stale prices spread from one assistant answer to the next.</p>
       <h3>Optional, used on purpose</h3>
-      <p>Our Optional section holds the IP registry, the agency and the SEO practice. They are real pages, but they are not what a developer asking about endpoints needs. Filing them under Optional keeps the core list short without hiding anything.</p>
+      <p>Our Optional section holds the <a href="https://registry.suedeai.ai/">IP registry</a>, the agency and the SEO practice. They are real pages, but they are not what a developer asking about endpoints needs. Filing them under Optional keeps the core list short without hiding anything.</p>
 
       <h2>The guards that keep it current</h2>
       <p>Short files drift quietly. On this site, <code>scripts/verify-site.mjs</code> fails when any guide or note is missing from llms.txt, when llms.txt stops pointing at <a href="/llms-full.txt">llms-full.txt</a>, when the full-text file grows past 500 KB, or when a banned unverifiable claim appears in either file. This note could not ship until its own entry was added to the index. Jason Colapietro's view is that an index nobody tests turns into a list of things that used to be true.</p>
