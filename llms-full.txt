@@ -69,8 +69,9 @@ The [discovery and MCP guide](https://docs.suedeai.ai/discovery) shows the reque
 
 #### Build and sell your own x402 agents
 
-These docs show how to buy from an x402 endpoint. [Suede Agent Studio](https://suedeai.ai/agents) is the other side: wire specialized agents on a visual canvas, test every run, and publish the flow as a pay-per-call x402 endpoint other agents buy in USDC. The [Agent Studio help center](https://suedeai.ai/agents/docs) covers building, publishing and getting paid, and the [x402 agent builder](https://suedeai.ai/agents/x402-agent-builder) page shows the launch path.
+These docs show how to buy from an x402 endpoint. [Suede Agent Studio](https://suedeai.app/) is the other side: wire specialized agents on a visual canvas, test every run, and publish the flow as a pay-per-call x402 endpoint other agents buy in USDC. The [Agent Studio help center](https://suedeai.app/docs) covers building, publishing and getting paid, and the [x402 agent builder](https://suedeai.app/x402-agent-builder) page shows the launch path.
 
+- [Suede Skills Directory: graded Claude Code and agent skills](https://suedeai.directory/): find the skill your agent needs among thousands of Claude Code, Codex and Cursor skills, each graded and linked to its source.
 - [Suede ACP/x402 Performance Engine](https://perform.suedeai.ai): score your ACP/x402 readiness in 60 seconds. Free, no account required.
 - [Agentix: x402 AI Agent Earnings Tracker for USDC on Base](https://agentix.suedeai.ai): total USDC earned on Base, calls, per-agent performance, status and trend for the x402 agents you've launched.
 
@@ -128,7 +129,7 @@ Yes. The MCP server at `https://app.suedeai.ai/api/mcp` lists `create_music`, `a
 
 ##### How do I sell my own agent over x402?
 
-Build the flow in [Suede Agent Studio](https://suedeai.ai/agents) and publish it as a pay-per-call x402 endpoint. The [Agent Studio docs](https://suedeai.ai/agents/docs) cover each step.
+Build the flow in [Suede Agent Studio](https://suedeai.app/) and publish it as a pay-per-call x402 endpoint. The [Agent Studio docs](https://suedeai.app/docs) cover each step.
 
 Not what you were looking for? [Go straight to the GitHub repo](https://github.com/Suede-AI/suede-docs). Part of the [Suede Universe Map](https://map.suedeai.ai).
 
