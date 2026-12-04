@@ -20,10 +20,14 @@ function withBrand(terms) {
 
 export const SEO_KEYWORDS = {
   "index.html": withBrand([
-    "Suede developer docs",
+    "x402 api docs",
     "x402 api",
+    "pay per call api",
+    "ai music api",
     "x402 agent payments",
     "agent commerce api",
+    "USDC on Base",
+    "Suede developer docs",
     "programmable ip",
     "creator ownership",
     "content provenance",
