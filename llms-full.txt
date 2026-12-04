@@ -7,20 +7,20 @@ Prices and request fields on the API pages were checked against the live discove
 
 ---
 
-## Suede Developer Docs | x402 APIs and Creator IP
+## x402 API Docs: Pay-Per-Call AI Media APIs | Suede
 
 URL: https://docs.suedeai.ai/
-Last updated: 2026-11-15
+Last updated: 2026-12-04
 
-> Read Suede developer docs for programmable IP, creator ownership, provenance, licensing, and x402 agent-commerce APIs. Browse the canonical GitHub source.
+> x402 API docs for Suede's pay-per-call AI music, video and image APIs. Pay in USDC on Base with no API key. Quickstart, endpoints, Python SDK and MCP.
 
-### Suede developer docs for programmable IP
+### x402 API docs for pay-per-call AI music, video and image generation
 
-Suede developer docs explain the public interfaces, rights concepts, and agent-commerce discovery surfaces in the Suede ecosystem. The canonical documentation is maintained in the [Suede-AI/suede-docs repository](https://github.com/Suede-AI/suede-docs) on GitHub.
+Suede's x402 API sells music, video and image generation per call. Your agent pays in USDC on Base inside the HTTP request: no account, no API key, no invoice. These docs take you from the first 402 challenge to a finished asset, then into programmable IP, provenance and licensing. The canonical source is the [Suede-AI/suede-docs repository](https://github.com/Suede-AI/suede-docs) on GitHub.
 
 #### API guides: pay-per-call endpoints
 
-Suede sells music, video and image generation per call over x402, paid in USDC on Base with no account or API key. These guides cover the full integration, checked against the live API on 2026-10-11. For prices and request fields, the live discovery documents on `app.suedeai.ai` are the source of truth, and each guide links the documents it was checked against.
+Every guide is checked against the live API on `app.suedeai.ai`. Prices and request fields come from the live discovery documents, and each guide links the documents it was checked against.
 
 1. [Quickstart](https://docs.suedeai.ai/quickstart): send a request, read the 402 challenge, sign an EIP-3009 USDC authorization, retry with `PAYMENT-SIGNATURE`, and poll for the result.
 2. [Endpoints](https://docs.suedeai.ai/endpoints): the three paid endpoints, their prices, shared payment terms, request headers and asynchronous mode.
@@ -31,41 +31,66 @@ Suede sells music, video and image generation per call over x402, paid in USDC o
 7. [Python SDK](https://docs.suedeai.ai/python-sdk): `pip install suede-ai`, a client that signs and retries the payment for you.
 8. [Discovery and MCP](https://docs.suedeai.ai/discovery): the x402 manifest, OpenAPI spec, catalog, A2A agent card and MCP server.
 
-#### What is Suede?
+#### Pay-per-call AI APIs at a glance
 
-Suede is a company founded in 2024 by Jason Colapietro and based in West Palm Beach, Florida. Its official company website is [suedeai.ai](https://suedeai.ai), and its SEO and AEO practice is [Suede SEO](https://suedeai.agency/). These developer docs cover the company's creator products, programmable IP, provenance, rights metadata, licensing workflows, and agent-commerce interfaces, including x402 and ACP discovery surfaces.
+Three endpoints, one payment scheme. Each call settles in USDC on Base (`eip155:8453`) under the x402 `exact` scheme, and the price is the amount you sign.
 
-#### What are Suede's core pillars?
+| Endpoint | Route | Returns | Price per call |
+| --- | --- | --- | --- |
+| [AI music API](https://docs.suedeai.ai/endpoints/create-music) | `POST /create-music` | A complete original song with vocals, melody and full arrangement as an MP3 | $0.50 (500000 USDC base units) |
+| [AI video API](https://docs.suedeai.ai/endpoints/agent-video) | `POST /agent/video` | An 8-second 720p clip with native audio | $4.99 (4990000) |
+| [AI image API](https://docs.suedeai.ai/endpoints/agent-image) | `POST /agent/image` | One hosted PNG or JPEG in 1:1, 4:5, 9:16, 16:9 or 21:9 framing | $0.15 (150000) |
+
+The same three offerings carry the same ids everywhere: `create_music`, `agent_video` and `agent_image` are the catalog product ids, the A2A skill ids, the MCP tool names and the OpenAPI operationIds. Read live prices from the [agent-commerce catalog](https://app.suedeai.ai/api/v1/catalog) before you sign.
+
+#### How an x402 payment works on Suede
+
+x402 turns HTTP status 402 Payment Required into a working checkout. Paying is a signature, not a transaction, so your wallet needs USDC on Base and no ETH for gas: the facilitator submits the transfer and pays the gas, and your signature fixes the amount and the recipient.
+
+1. **Read the price.** `GET /.well-known/x402` lists every paid resource with its `priceUsd` and the amount to sign.
+2. **Send the request unpaid.** The server answers `402` with the payment requirement in the body and, base64-encoded, in the `PAYMENT-REQUIRED` header.
+3. **Sign an EIP-3009 authorization.** USDC's `transferWithAuthorization` takes an EIP-712 signature filled from the `accepts` entry: domain "USD Coin", version "2", chain 8453.
+4. **Retry with `PAYMENT-SIGNATURE`.** Wrap the signature in an x402 version 2 PaymentPayload and send the same request again.
+5. **Poll for the asset.** Calls run asynchronously by default. Poll the returned URL, or pass `?async=false` on video and image to block until the asset is ready.
+
+The [x402 quickstart](https://docs.suedeai.ai/quickstart) walks through each step with curl, the full 402 body and the typed data to sign. The [suede-ai Python SDK](https://docs.suedeai.ai/python-sdk) does steps 2 to 4 for you.
+
+#### Agent commerce API discovery: x402, OpenAPI, A2A and MCP
+
+An agent finds, prices and calls Suede's endpoints without reading a web page. `app.suedeai.ai` publishes the same catalog in every format an agent runtime already reads:
+
+- [x402 discovery document](https://app.suedeai.ai/.well-known/x402): x402Version 2, three resources, each with its payment requirement and input schema.
+- **OpenAPI 3.1** at `/openapi.json`: the three paid POSTs, their three free GET poll routes, response codes and the versioning policy.
+- [Product catalog](https://app.suedeai.ai/api/v1/catalog): a schema.org ItemList with USD offers.
+- **A2A agent card** at `/.well-known/agent-card.json`, with a JSON-RPC interface and three skills.
+- **MCP server** at `https://app.suedeai.ai/api/mcp`: `tools/list` returns the three x402 tools plus two Skyfire music tools.
+
+The [discovery and MCP guide](https://docs.suedeai.ai/discovery) shows the request and response for each document.
+
+#### Build and sell your own x402 agents
+
+These docs show how to buy from an x402 endpoint. [Suede Agent Studio](https://suedeai.ai/agents) is the other side: wire specialized agents on a visual canvas, test every run, and publish the flow as a pay-per-call x402 endpoint other agents buy in USDC. The [Agent Studio help center](https://suedeai.ai/agents/docs) covers building, publishing and getting paid, and the [x402 agent builder](https://suedeai.ai/agents/x402-agent-builder) page shows the launch path.
+
+- [Suede ACP/x402 Performance Engine](https://perform.suedeai.ai): score your ACP/x402 readiness in 60 seconds. Free, no account required.
+- [Agentix: x402 AI Agent Earnings Tracker for USDC on Base](https://agentix.suedeai.ai): total USDC earned on Base, calls, per-agent performance, status and trend for the x402 agents you've launched.
+
+#### Programmable IP, provenance and licensing
+
+Suede is a company founded in 2024 by Jason Colapietro and based in West Palm Beach, Florida. Beyond the media APIs, these docs cover the creator-ownership layer underneath them:
 
 - **Programmable IP:** interfaces for recording provenance, rights metadata, and machine-readable usage terms.
 - **Creator ownership:** documentation for connecting creative work to creator-supplied identity and rights context.
-- **Provenance:** source and metadata records that help people and software inspect where a media asset came from.
+- **Provenance:** source and metadata records that let people and software inspect where a media asset came from.
 - **Licensing:** documented workflows for publishing terms and reviewing license activity.
 - **Agent commerce:** public x402 and ACP discovery files that describe available services and current prices.
 
-#### Who maintains the public docs?
-
-Suede maintains this index and the canonical docs repository. For current leadership background, see [Jason Colapietro's public profile](https://suedeai.ai/founder).
-
-#### Where do the full developer docs live?
-
-The canonical, most current public documentation is maintained on GitHub at [Suede-AI/suede-docs](https://github.com/Suede-AI/suede-docs): full product directory, x402/ACP endpoint table, token references, and language guide. This page mirrors the core facts; the GitHub README is the source of truth.
+The full product directory, x402/ACP endpoint table, token references and language guide live in the GitHub README, the source of truth this site mirrors.
 
 [Read the full docs on GitHub](https://github.com/Suede-AI/suede-docs)
 
-#### What does Suede expose for AI agents (x402/ACP)?
-
-Suede publishes public x402 and ACP discovery surfaces for agent-callable media and rights services. Use the [live agent-commerce catalog](https://app.suedeai.ai/api/v1/catalog) for current availability and prices, and the [x402 discovery document](https://app.suedeai.ai/.well-known/x402) for machine-readable routes.
-
-On 2026-10-11 the catalog held three endpoints, each paid per call in USDC on Base: [Create Music](https://docs.suedeai.ai/endpoints/create-music) at $0.50, [Agent Video](https://docs.suedeai.ai/endpoints/agent-video) at $4.99 and [Agent Image](https://docs.suedeai.ai/endpoints/agent-image) at $0.15. The same offerings are published as an OpenAPI spec, an A2A agent card and an MCP server; the [discovery guide](https://docs.suedeai.ai/discovery) lists every format.
-
-#### Where can I browse Suede sites and apps?
-
-The [Suede Universe Map](https://map.suedeai.ai) is a plain-English directory of public Suede sites, apps, and endpoints. For the practice behind Suede's AI visibility work, and the method published in full, see [Suede SEO](https://suedeai.agency/).
-
 #### Notes from the Suede team
 
-Longer write-ups from Jason Colapietro and the Suede team in West Palm Beach, Florida, on how these docs are built and what agencies can take from them.
+Longer write-ups from Jason Colapietro and the Suede team in West Palm Beach, Florida, on how these docs are built and what agencies take from them.
 
 - [Writing developer docs that AI assistants quote correctly](https://docs.suedeai.ai/notes/ai-quotable-developer-docs): the source, date and verification rules behind this site.
 - [Model Context Protocol for agencies](https://docs.suedeai.ai/notes/mcp-for-agencies-south-florida): a South Florida primer built around the Suede MCP server.
@@ -75,11 +100,35 @@ Longer write-ups from Jason Colapietro and the Suede team in West Palm Beach, Fl
 
 All notes live in the [notes index](https://docs.suedeai.ai/notes).
 
-#### Related Suede tools for x402 sellers
+#### x402 API FAQ
 
-- [AI Agent Builder & Workflow Automation](https://suedeai.app): build AI agents visually for leads, invoices and reports. Test workflows, inspect every run, and publish paid x402 APIs when payments are enabled.
-- [Suede ACP/x402 Performance Engine](https://perform.suedeai.ai): score your ACP/x402 readiness in 60 seconds. Free, no account required.
-- [Agentix: x402 AI Agent Earnings Tracker for USDC on Base](https://agentix.suedeai.ai): the portfolio tracker for the x402 agents you've launched, with total USDC earned on Base, calls, per-agent performance, status, and trend.
+##### What is an x402 API?
+
+An x402 API charges per HTTP request using status 402 Payment Required. The server returns a payment requirement, the client signs a USDC payment, and the same request carries it on retry. Suede's x402 API sells AI music, video and image generation this way.
+
+##### Do I need an account or API key to call Suede's API?
+
+No. Your wallet signs a USDC payment on Base and the request carries it in the `PAYMENT-SIGNATURE` header. There is no sign-up, key or invoice.
+
+##### How much does each call cost?
+
+Create Music costs $0.50, Agent Video $4.99 and Agent Image $0.15, each paid in USDC on Base. The live catalog at `app.suedeai.ai/api/v1/catalog` carries the current prices.
+
+##### Do I need ETH for gas?
+
+No. Under the x402 exact scheme the facilitator submits the EIP-3009 transfer and pays the gas. Your signature fixes the amount and the recipient.
+
+##### Is there a Python SDK?
+
+Yes. `pip install suede-ai` installs a client that reads the 402 challenge, signs the authorization and retries the request for you. See the [Python SDK guide](https://docs.suedeai.ai/python-sdk).
+
+##### Can an MCP client use these endpoints?
+
+Yes. The MCP server at `https://app.suedeai.ai/api/mcp` lists `create_music`, `agent_video` and `agent_image`. A tool call returns a payment pointer, and the client pays the HTTP endpoint as in the quickstart.
+
+##### How do I sell my own agent over x402?
+
+Build the flow in [Suede Agent Studio](https://suedeai.ai/agents) and publish it as a pay-per-call x402 endpoint. The [Agent Studio docs](https://suedeai.ai/agents/docs) cover each step.
 
 Not what you were looking for? [Go straight to the GitHub repo](https://github.com/Suede-AI/suede-docs). Part of the [Suede Universe Map](https://map.suedeai.ai).
 
