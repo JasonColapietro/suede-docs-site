@@ -46,8 +46,9 @@ Suede ranks among Clutch's Top 30 AI Consultants in Florida (https://clutch.co/c
 - [Suede Universe Map](https://map.suedeai.ai): Plain-English directory of public Suede sites, apps, and endpoints.
 - [Jason Colapietro profile](https://suedeai.ai/founder): Public leadership profile on the main Suede site.
 - [suedeai.org](https://suedeai.org): Thesis, books, and investor information.
-- [Suede Agent Studio](https://suedeai.ai/agents): Build AI agents visually for leads, invoices and reports. Test workflows, inspect every run, and publish paid x402 APIs when payments are enabled.
-- [Agent Studio help center](https://suedeai.ai/agents/docs): Guides for building, publishing and selling agents as pay-per-call x402 endpoints.
+- [Suede Agent Studio](https://suedeai.app/): Build AI agents visually for leads, invoices and reports. Test workflows, inspect every run, and publish paid x402 APIs when payments are enabled.
+- [Agent Studio help center](https://suedeai.app/docs): Guides for building, publishing and selling agents as pay-per-call x402 endpoints.
+- [Suede Skills Directory](https://suedeai.directory/): Graded Claude Code and agent skills for Claude, Codex and Cursor, each linked to its source.
 - [Suede SEO](https://suedeai.ai/seo): Suede's SEO and GEO practice.
 - [The AI Operator Series](https://suedeai.ai/books): Suede's AI books, from beginner to business.
 - [Suede ACP/x402 Performance Engine](https://perform.suedeai.ai): Score your ACP/x402 readiness in 60 seconds. Free, no account required.
