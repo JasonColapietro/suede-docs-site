@@ -97,7 +97,7 @@ Longer write-ups from Jason Colapietro and the Suede team in West Palm Beach, Fl
 - [Model Context Protocol for agencies](https://docs.suedeai.ai/notes/mcp-for-agencies-south-florida): a South Florida primer built around the Suede MCP server.
 - [From open source to docs](https://docs.suedeai.ai/notes/open-source-to-docs): lessons from 54 merged pull requests across 46 repositories.
 - [An API documentation checklist for agency-built integrations](https://docs.suedeai.ai/notes/api-docs-checklist-agency-integrations): what a South Florida agency should document before handing off a client integration.
-- [Writing llms.txt that answer engines actually use](https://docs.suedeai.ai/notes/llms-txt-worked-example): a worked example built from this site's own file.
+- [How to write llms.txt for API docs](https://docs.suedeai.ai/notes/llms-txt-worked-example): a worked example built from this site's own file.
 
 All notes live in the [notes index](https://docs.suedeai.ai/notes).
 
@@ -1754,7 +1754,7 @@ Longer write-ups from Jason Colapietro and the Suede team in West Palm Beach, Fl
 - [Model Context Protocol for agencies: a South Florida primer from Jason Colapietro](https://docs.suedeai.ai/notes/mcp-for-agencies-south-florida): What MCP is, how the Suede MCP server works, and the scoping rules an agency in West Palm Beach or Jupiter should set before connecting client data.
 - [From open source to docs: lessons from 54 merged pull requests across 46 repositories](https://docs.suedeai.ai/notes/open-source-to-docs): Five habits from contributing to Jest, Adobe React Spectrum, Backstage and the Polkadot SDK, and how each one shows up in Suede's developer docs.
 - [An API documentation checklist for agency-built integrations in South Florida](https://docs.suedeai.ai/notes/api-docs-checklist-agency-integrations): Seven groups of checks, each shown on a live page of this site, for agencies in West Palm Beach and Jupiter that hand client integrations to the next developer.
-- [Writing llms.txt that answer engines actually use: a worked example from Suede's docs](https://docs.suedeai.ai/notes/llms-txt-worked-example): The llms.txt on this site, section by section, with the tests that guard it and three ways to tell whether anything reads yours.
+- [How to write llms.txt for API docs](https://docs.suedeai.ai/notes/llms-txt-worked-example): Use our pricing example to write a link description, check access logs and compare an answer with its source.
 
 #### Start with the note that fits your work
 
@@ -2062,7 +2062,7 @@ Open the last integration your agency shipped and score it against the seven gro
 
 #### More notes
 
-- [Writing llms.txt that answer engines actually use](https://docs.suedeai.ai/notes/llms-txt-worked-example): A section-by-section walk through the llms.txt on this site, with checks you can run on your own file.
+- [How to write llms.txt for API docs](https://docs.suedeai.ai/notes/llms-txt-worked-example): A section-by-section walk through the llms.txt on this site, with checks you can run on your own file.
 - [Model Context Protocol for agencies](https://docs.suedeai.ai/notes/mcp-for-agencies-south-florida): What MCP is, how the Suede MCP server works, and the scoping rules an agency should set before connecting client data.
 
 **Jason Colapietro**, founder of Suede, West Palm Beach, Florida.
@@ -2071,16 +2071,16 @@ Read the [founder profile on suedeai.ai](https://suedeai.ai/founder) or visit [j
 
 ---
 
-## Writing llms.txt Answer Engines Use: Suede's Example
+## llms.txt Example for API Documentation | Suede Docs
 
 URL: https://docs.suedeai.ai/notes/llms-txt-worked-example
-Last updated: 2026-11-15
+Last updated: 2026-12-13
 
-> Jason Colapietro walks through the llms.txt on the Suede developer docs line by line: link notes that carry facts, dated sections, Optional and the guards.
+> Use Suede’s API docs as a worked llms.txt example. Write links with pricing details, check crawler requests and compare AI answers with your source.
 
-### Writing llms.txt that answer engines actually use: a worked example from Suede's docs
+### How to write llms.txt for API docs
 
-Many llms.txt files are a sitemap with the angle brackets removed. That hands an assistant a list of URLs and no reason to pick one, which is the one job the file exists to do.
+A developer wants to know what one API call costs. Write a link description that gives them the price, the payment method and the page where they can check both.
 
 This note walks through the [llms.txt on docs.suedeai.ai](https://docs.suedeai.ai/llms.txt) section by section, explains why each part is there, and ends with checks you can run on your own file. Jason Colapietro wrote the file and the tests that guard it, and the same structure fits a business site anywhere from Jupiter to Boca Raton. An earlier note, [Writing developer docs that AI assistants quote correctly](https://docs.suedeai.ai/notes/ai-quotable-developer-docs), covers why this site generates its full-text companion from the pages. This one is about the short file, the one a person or an agent reads first.
 
@@ -2116,19 +2116,19 @@ The API guides section opens with a dated line, "Checked against the live API on
 
 ##### Optional, used on purpose
 
-Our Optional section holds the [IP registry](https://registry.suedeai.ai/), the agency and the SEO practice. They are real pages, but they are not what a developer asking about endpoints needs. Filing them under Optional keeps the core list short without hiding anything.
+Our Optional section links to the [IP registry](https://registry.suedeai.ai/), the Suede Signal crawler checker and the free GEO audit. Keeping these resources together leaves the first few links for developers looking up an endpoint.
 
 #### The guards that keep it current
 
 Short files drift quietly. On this site, `scripts/verify-site.mjs` fails when any guide or note is missing from llms.txt, when llms.txt stops pointing at [llms-full.txt](https://docs.suedeai.ai/llms-full.txt), when the full-text file grows past 500 KB, or when a banned unverifiable claim appears in either file. This note could not ship until its own entry was added to the index. Jason Colapietro's view is that an index nobody tests turns into a list of things that used to be true.
 
-#### How to tell whether anything reads it
+#### How to test your llms.txt file
 
-The plain answer first: llms.txt is a proposal, not a ranking signal any major search engine has announced. The file earns its keep through direct fetches. A developer pastes the URL into a coding assistant, an agent framework checks for it before crawling, or an answering tool fetches the root of a site it has already chosen to cite. Three checks tell you which of those is happening for you:
+The llms.txt format is a proposal. Major search engines have announced no ranking benefit for publishing it. Check three things separately. Can a crawler fetch the file? Has anyone requested it? What does an assistant say when you give it the URL?
 
-1. Search your server logs for requests to `/llms.txt` and `/llms-full.txt`, and record the user agents and the dates.
-2. Paste the file URL into two or three assistants and ask a question only the file answers, such as a price or a service area. A wrong answer points at a weak note.
-3. Run an AI readiness check. Suede Scan's explainer on [what an AI readiness score measures](https://optimize.suedeai.ai/notes/what-an-ai-readiness-score-measures) shows where llms.txt sits among the other signals.
+1. Start with [Suede Signal](https://signal.suedeai.ai/) to check your crawler rules and whether the file is public. Read [what an AI readiness score measures](https://suedeai.agency/field-notes/what-an-ai-readiness-score-measures) for the other checks.
+2. Look for requests to `/llms.txt` and `/llms-full.txt` in your server logs. Record the date, user agent and response status. A successful request tells you the server returned the file. To check for a citation, inspect the answer itself.
+3. Give an assistant the file URL and ask, “How much does one Create Music call cost, and how do I pay?” Compare the answer and its source link with the [Create Music guide](https://docs.suedeai.ai/endpoints/create-music). Repeat in a fresh conversation without the URL to see which source the assistant chooses.
 
 The pattern carries well beyond developer docs. Suede DNA's article on [structured data for a guitar rig archive](https://dna.suedeai.ai/articles/rig-archive-structured-data-for-ai-answers) shows a music archive where llms.txt, the sitemap and the robots tag all read one rule, so the three can never disagree about which pages count.
 

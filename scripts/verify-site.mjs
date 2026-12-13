@@ -345,6 +345,26 @@ for (const page of DOCS_PAGES) {
   }
 });
 
+// Keep the company evidence archive separate from the current service and audit.
+// The compact AI instructions footer has no "More from Suede" section.
+const serviceHome = "https://suedeai.agency/";
+const publicAudit = serviceHome + "audit";
+const scoreGuide = serviceHome + "field-notes/what-an-ai-readiness-score-measures";
+for (const file of ["index.html", "ai-instructions.html", "notes.html", ...DOCS_PAGES.map((page) => page.file), ...NOTES_PAGES.map((page) => page.file)]) {
+  const source = readFileSync(join(root, file), "utf8");
+  assert.ok(source.includes('href="' + serviceHome + '">Suede SEO and GEO services</a>'), file + ": link the agency directly");
+  if (file !== "ai-instructions.html") {
+    assert.ok(source.includes('href="' + publicAudit + '">Free GEO audit</a>'), file + ": link the public GEO audit");
+    assert.ok(source.includes('href="https://signal.suedeai.ai/">Suede Signal crawler checker</a>'), file + ": distinguish Signal from the audit");
+  }
+  assert.ok(!source.includes("https://optimize.suedeai.ai/"), file + ": retired audit host");
+  assert.ok(!source.includes('href="https://suedeai.ai/seo"'), file + ": retired service link");
+}
+assert.ok(llms.includes("(" + serviceHome + ")") && llms.includes("(" + publicAudit + ")"), "llms.txt needs the current practice and audit");
+assert.ok(!llms.includes("(https://suedeai.ai/seo)"), "llms.txt has an outdated service link");
+const summary = llms.match(/^> (.+)$/m)?.[1] ?? "";
+assert.ok(summary.includes("x402") && summary.includes("https://github.com/Suede-AI/suede-docs"), "the llms.txt summary must identify the APIs and link to their canonical documentation");
+
 // Depth notes (2026-11-15): each one is 900-1300 words of body copy, is
 // published 2026-11-15 in schema and prose, deep-links two specific articles
 // on other Suede satellite sites (not their hubs), links the agency and the
@@ -355,7 +375,7 @@ const DEPTH_NOTES = {
     "https://agentix.suedeai.ai/notes/grade-an-ai-agent-before-you-deploy",
   ],
   "notes/llms-txt-worked-example.html": [
-    "https://optimize.suedeai.ai/notes/what-an-ai-readiness-score-measures",
+    scoreGuide,
     "https://dna.suedeai.ai/articles/rig-archive-structured-data-for-ai-answers",
   ],
 };
@@ -365,6 +385,10 @@ for (const [file, satelliteLinks] of Object.entries(DEPTH_NOTES)) {
   assert.ok(NOTES_PAGES.some((page) => page.file === file), `${file} must be listed in NOTES_PAGES`);
   const source = readFileSync(join(root, file), "utf8");
   const body = source.match(/<h1\b[\s\S]*?<\/section>/)?.[0] ?? "";
+  if (file === "notes/llms-txt-worked-example.html") {
+    const sample = body.match(/<pre><code>([\s\S]*?)<\/code>/)?.[1].split("\n- ").at(-1)?.replace(/\s+/g, " ");
+    assert.ok(sample && llms.includes(sample), "the worked pricing example must match the actual llms.txt entry");
+  }
   const words = body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   assert.ok(words >= 900 && words <= 1300, `${file} body is ${words} words; expected 900-1300`);
   const graph = JSON.parse(source.match(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i)[1])["@graph"];
@@ -377,7 +401,10 @@ for (const [file, satelliteLinks] of Object.entries(DEPTH_NOTES)) {
   assert.ok(body.includes('href="https://suedeai.ai/founder"'), `${file} must link the founder page in its body`);
   const prose = body.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
   assert.equal(prose.split(clutchSentence).length - 1, 1, `${file} must state the Clutch ranking once, in its exact wording`);
-  assert.ok(sitemap.includes(`<loc>${ORIGIN}/${file.replace(/\.html$/, "")}</loc><lastmod>2026-11-15</lastmod>`), `${file} sitemap lastmod must be 2026-11-15`);
+  const modified = source.match(/Page last updated (\d{4}-\d{2}-\d{2})\./)?.[1];
+  assert.ok(modified && modified >= "2026-11-15", file + ": state the latest revision");
+  assert.equal(graph.find((node) => node["@type"] === "BlogPosting")?.dateModified, modified, file + ": revision and schema must agree");
+  assert.ok(sitemap.includes("<loc>" + ORIGIN + "/" + file.replace(/\.html$/, "") + "</loc><lastmod>" + modified + "</lastmod>"), file + ": sitemap and revision must agree");
   assert.ok(readFileSync(join(root, "notes.html"), "utf8").includes(`href="/${file.replace(/\.html$/, "")}"`), `${file} must be listed on the notes index`);
 }
 
@@ -414,6 +441,8 @@ const llmsFull = readFileSync(join(root, "llms-full.txt"), "utf8");
 assert.ok(llmsFull.startsWith("# "), "llms-full.txt must start with a Markdown H1");
 assert.ok(Buffer.byteLength(llmsFull) < 500_000, "llms-full.txt must stay under 500 KB");
 assert.match(llms, /https:\/\/docs\.suedeai\.ai\/llms-full\.txt/, "llms.txt must reference llms-full.txt");
+assert.ok(llmsFull.includes("(" + scoreGuide + ")"), "llms-full.txt must link to the AI readiness score guide");
+assert.ok(!llmsFull.includes("https://optimize.suedeai.ai/"), "llms-full.txt must avoid the retired audit host");
 for (const page of [...DOCS_PAGES, { file: "ai-instructions.html", path: "/ai-instructions" }, { file: "notes.html", path: "/notes" }, ...NOTES_PAGES]) {
   const source = readFileSync(join(root, page.file), "utf8");
   const blocks = [...source.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
