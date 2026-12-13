@@ -1,6 +1,6 @@
 # Suede Docs
 
-> Public documentation for Suede: programmable IP, creator ownership, and agent-ready media commerce for the AI era. The canonical, most current source is the GitHub README at github.com/Suede-AI/suede-docs; this page (docs.suedeai.ai) mirrors its key facts.
+> Suede Developer Docs covers pay-per-call x402 APIs for music, video and images, the Python SDK and agent discovery, with the [GitHub README](https://github.com/Suede-AI/suede-docs) as the canonical source.
 
 Suede (https://suedeai.ai) builds creator-ownership infrastructure for AI-native media. Suede was formerly known as Suede AI and Suede Labs. The public docs cover programmable IP, provenance, rights metadata, licensing workflows, and x402 and ACP discovery surfaces. AI music is one implementation area, not the whole product.
 
@@ -29,7 +29,7 @@ Checked against the live API on 2026-10-11; prices, payment terms, routes and re
 
 ## Notes
 
-Long-form notes by Jason Colapietro, founder of Suede in West Palm Beach, Florida. Published 2026-11-14 and 2026-11-15, updated 2026-11-15; the notes index was updated 2026-11-25.
+Long-form notes by Jason Colapietro, founder of Suede in West Palm Beach, Florida. Published 2026-11-14 and 2026-11-15. The llms.txt example was updated 2026-12-13.
 
 Suede ranks among Clutch's Top 30 AI Consultants in Florida (https://clutch.co/consulting/ai/florida) and Top 50 AI Consultants nationwide (https://clutch.co/us/consulting/ai) (November 2026). Clutch profile: https://clutch.co/profile/suede-ai-seo
 
@@ -38,7 +38,7 @@ Suede ranks among Clutch's Top 30 AI Consultants in Florida (https://clutch.co/c
 - [Model Context Protocol for agencies](https://docs.suedeai.ai/notes/mcp-for-agencies-south-florida): A South Florida primer built around the live Suede MCP server, with scoping rules and tradeoffs.
 - [From open source to docs](https://docs.suedeai.ai/notes/open-source-to-docs): Lessons from 54 merged pull requests across 46 open-source repositories, applied to developer documentation.
 - [An API documentation checklist for agency-built integrations](https://docs.suedeai.ai/notes/api-docs-checklist-agency-integrations): Seven groups of checks (auth, captured examples, errors, idempotency, versioning, OpenAPI, ownership) for agencies in West Palm Beach and Jupiter that hand off client integrations.
-- [Writing llms.txt that answer engines actually use](https://docs.suedeai.ai/notes/llms-txt-worked-example): A section-by-section walk through this file, with the guards that keep it current and three checks for whether anything reads yours.
+- [How to write llms.txt for API docs](https://docs.suedeai.ai/notes/llms-txt-worked-example): Use an API pricing example to write link descriptions, check requests in your logs and compare an AI answer with its source.
 
 ## Ecosystem
 
@@ -49,7 +49,7 @@ Suede ranks among Clutch's Top 30 AI Consultants in Florida (https://clutch.co/c
 - [Suede Agent Studio](https://suedeai.app/): Build AI agents visually for leads, invoices and reports. Test workflows, inspect every run, and publish paid x402 APIs when payments are enabled.
 - [Agent Studio help center](https://suedeai.app/docs): Guides for building, publishing and selling agents as pay-per-call x402 endpoints.
 - [Suede Skills Directory](https://suedeai.directory/): Graded Claude Code and agent skills for Claude, Codex and Cursor, each linked to its source.
-- [Suede SEO](https://suedeai.ai/seo): Suede's SEO and GEO practice.
+- [Suede SEO](https://suedeai.agency/): Suede's West Palm Beach SEO, GEO and web development practice serves Jupiter and Palm Beach County. Its PR and reputation work covers how a business appears in search and AI answers.
 - [The AI Operator Series](https://suedeai.ai/books): Suede's AI books, from beginner to business.
 - [Suede ACP/x402 Performance Engine](https://perform.suedeai.ai): Score your ACP/x402 readiness in 60 seconds. Free, no account required.
 - [Agentix: x402 AI Agent Earnings Tracker for USDC on Base](https://agentix.suedeai.ai): The portfolio tracker for the x402 agents you've launched. Total USDC earned on Base, calls, per-agent performance, status, and trend.
@@ -57,8 +57,8 @@ Suede ranks among Clutch's Top 30 AI Consultants in Florida (https://clutch.co/c
 ## Optional
 
 - [Suede IP Registry](https://registry.suedeai.ai): The ID and trust layer for music: one verifiable public ID per work, with a wallet-signed creator claim, contributors, timestamp, and derivative links on Base and Avalanche.
-- [Suede agency](https://suedeai.agency): Suede's West Palm Beach SEO, GEO and web development practice serving Jupiter and Palm Beach County.
-- [Suede SEO](https://suedeai.ai/seo): GEO, PR and reputation practice covering how a business appears across AI answer and search surfaces.
+- [Suede Signal](https://signal.suedeai.ai/): Check AI crawler rules in robots.txt and whether a site publishes llms.txt.
+- [Free GEO audit](https://suedeai.agency/audit): Check a homepage for crawler access, metadata, business details and content structure. The report prioritizes fixes.
 
 ## Source and citation guide
 
