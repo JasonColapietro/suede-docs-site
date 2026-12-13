@@ -345,6 +345,12 @@ for (const page of DOCS_PAGES) {
   }
 });
 
+// Keep a copyable MCP URL even when it wraps in the narrow reference list.
+const citationGuide = readFileSync(join(root, "ai-instructions.html"), "utf8");
+assert.ok(citationGuide.includes("<code>https://app.suedeai.ai/api/mcp</code>"), "Keep the MCP endpoint intact");
+const guideStyles = citationGuide.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? "";
+assert.match(guideStyles, /\bcode\s*\{[^}]*overflow-wrap:\s*anywhere\b/, "Let long API addresses wrap on phones");
+
 // Keep the company evidence archive separate from the current service and audit.
 // The compact AI instructions footer has no "More from Suede" section.
 const serviceHome = "https://suedeai.agency/";
