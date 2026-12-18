@@ -512,4 +512,16 @@ assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
   assert.deepEqual(hits, [], `public copy must call the company Suede:\n${hits.join("\n")}`);
 }
 
+{
+  // /agents.md and /AGENTS.md are rewrites to llms.txt, never a copied file, so they cannot drift.
+  const vercel = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
+  for (const source of ["/agents.md", "/AGENTS.md"]) {
+    assert.ok(vercel.rewrites?.some((r) => r.source === source && r.destination === "/llms.txt"), `${source} must rewrite to /llms.txt`);
+  }
+  const rule = vercel.headers?.find((h) => h.source === "/(agents|AGENTS).md");
+  const headers = Object.fromEntries((rule?.headers ?? []).map(({ key, value }) => [key, value]));
+  assert.equal(headers["Content-Type"], "text/markdown; charset=utf-8", "agents.md Content-Type");
+  assert.equal(headers["X-Robots-Tag"], "noindex", "agents.md must be noindex");
+}
+
 console.log(`Site verification passed: metadata, social image, schema graph, claims, landmarks, font loading, robots, sitemap, docs links, ${DOCS_PAGES.length} API guides, ${NOTES_PAGES.length} notes, JSON-LD on every page and llms-full.txt.`);
