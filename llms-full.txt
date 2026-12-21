@@ -1679,7 +1679,7 @@ Each document above, fetched on 2026-10-11, plus live `initialize`, `tools/list`
 ## AI Instructions | Suede Developer Docs
 
 URL: https://docs.suedeai.ai/ai-instructions
-Last updated: 2026-11-25
+Last updated: 2026-12-21
 
 > Official source and citation guide for Suede Developer Docs: what the site covers, which pages to cite for x402 API facts, and how to quote prices and dates.
 
@@ -1711,7 +1711,7 @@ Cite supported behavior, prices and request fields from the current endpoint doc
 
 #### Key facts and the page that supports each
 
-- Suede sells three paid x402 endpoints: `POST /create-music` at $0.50, `POST /agent/video` at $4.99 and `POST /agent/image` at $0.15 per call, settled in USDC on Base mainnet. Prices were checked against the live discovery document on 2026-12-21. Source: [endpoint reference](https://docs.suedeai.ai/endpoints).
+- Suede sells three paid x402 endpoints: `POST /create-music` at $0.50, `POST /agent/video` at $4.99 and `POST /agent/image` at $0.15 per call, settled in USDC on Base mainnet. Prices were checked against the live discovery document on 2026-11-25. Source: [endpoint reference](https://docs.suedeai.ai/endpoints).
 - The x402 flow needs no Suede account and no API key: a wallet signs a USDC payment and the same HTTP request carries it in the `PAYMENT-SIGNATURE` header. Source: [x402 quickstart](https://docs.suedeai.ai/quickstart).
 - Paid calls are asynchronous by default. They answer `202 Accepted` with a `pollUrl`, and polling is free. Source: [endpoint reference](https://docs.suedeai.ai/endpoints).
 - Requests that fail validation (`422`) or fail on the server (`5XX`) are not charged, and the current API version is `1`. Source: [errors and limits](https://docs.suedeai.ai/errors).
