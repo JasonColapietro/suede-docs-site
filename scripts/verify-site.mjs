@@ -486,7 +486,7 @@ assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
 // 2026-12-21). "Suede AI" and "Suede Labs" appear in served files only in the Organization's alternateName, the
 // one alias line per discovery file, and the verbatim third-party text below.
 {
-  const ALIAS_LINE = "Suede is also known as Suede AI. It was formerly known as Suede Labs AI.";
+  const ALIAS_LINE = "Suede is also known as Suede AI and Suede Labs.";
   const ALLOWED = [
     // Business Insider headline, quoted verbatim.
     "Opens Suede Labs AI's Long-Awaited SEO Cohort",

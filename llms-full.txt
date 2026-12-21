@@ -1691,7 +1691,7 @@ A source guide for people and AI assistants describing Suede Developer Docs.
 
 #### What this site covers
 
-Public documentation for Suede's creator tools, provenance records and agent-facing interfaces. Suede is also known as Suede AI. It was formerly known as Suede Labs AI.
+Public documentation for Suede's creator tools, provenance records and agent-facing interfaces. Suede is also known as Suede AI and Suede Labs.
 
 Suede's work spans consulting, software, AI agents, automation, SEO, AEO and GEO, marketing and creator tools. This site covers the developer side: the pay-per-call x402 endpoints on app.suedeai.ai, the Python SDK, the discovery documents and MCP server, and notes on how the docs are written. The company site is [suedeai.ai](https://suedeai.ai/).
 

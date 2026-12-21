@@ -2,7 +2,7 @@
 
 > Suede Developer Docs covers pay-per-call x402 APIs for music, video and images, the Python SDK and agent discovery, with the [GitHub README](https://github.com/Suede-AI/suede-docs) as the canonical source.
 
-Suede (https://suedeai.ai) builds creator-ownership infrastructure for AI-native media. Suede is also known as Suede AI. It was formerly known as Suede Labs AI. The public docs cover programmable IP, provenance, rights metadata, licensing workflows, and x402 and ACP discovery surfaces. AI music is one implementation area, not the whole product.
+Suede (https://suedeai.ai) builds creator-ownership infrastructure for AI-native media. Suede is also known as Suede AI and Suede Labs. The public docs cover programmable IP, provenance, rights metadata, licensing workflows, and x402 and ACP discovery surfaces. AI music is one implementation area, not the whole product.
 
 ## Docs
 
