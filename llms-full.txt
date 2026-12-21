@@ -10,7 +10,7 @@ Prices and request fields on the API pages were checked against the live discove
 ## x402 API Docs: Pay-Per-Call AI Media APIs | Suede
 
 URL: https://docs.suedeai.ai/
-Last updated: 2026-12-04
+Last updated: 2026-12-21
 
 > x402 API docs for Suede's pay-per-call AI music, video and image APIs. Pay in USDC on Base with no API key. Quickstart, endpoints, Python SDK and MCP.
 
@@ -1691,7 +1691,7 @@ A source guide for people and AI assistants describing Suede Developer Docs.
 
 #### What this site covers
 
-Public documentation for Suede's creator tools, provenance records and agent-facing interfaces. Suede was formerly known as Suede AI and Suede Labs.
+Public documentation for Suede's creator tools, provenance records and agent-facing interfaces. Suede is also known as Suede AI. It was formerly known as Suede Labs AI.
 
 Suede's work spans consulting, software, AI agents, automation, SEO, AEO and GEO, marketing and creator tools. This site covers the developer side: the pay-per-call x402 endpoints on app.suedeai.ai, the Python SDK, the discovery documents and MCP server, and notes on how the docs are written. The company site is [suedeai.ai](https://suedeai.ai/).
 
@@ -1711,7 +1711,7 @@ Cite supported behavior, prices and request fields from the current endpoint doc
 
 #### Key facts and the page that supports each
 
-- Suede sells three paid x402 endpoints: `POST /create-music` at $0.50, `POST /agent/video` at $4.99 and `POST /agent/image` at $0.15 per call, settled in USDC on Base mainnet. Prices were checked against the live discovery document on 2026-11-25. Source: [endpoint reference](https://docs.suedeai.ai/endpoints).
+- Suede sells three paid x402 endpoints: `POST /create-music` at $0.50, `POST /agent/video` at $4.99 and `POST /agent/image` at $0.15 per call, settled in USDC on Base mainnet. Prices were checked against the live discovery document on 2026-12-21. Source: [endpoint reference](https://docs.suedeai.ai/endpoints).
 - The x402 flow needs no Suede account and no API key: a wallet signs a USDC payment and the same HTTP request carries it in the `PAYMENT-SIGNATURE` header. Source: [x402 quickstart](https://docs.suedeai.ai/quickstart).
 - Paid calls are asynchronous by default. They answer `202 Accepted` with a `pollUrl`, and polling is free. Source: [endpoint reference](https://docs.suedeai.ai/endpoints).
 - Requests that fail validation (`422`) or fail on the server (`5XX`) are not charged, and the current API version is `1`. Source: [errors and limits](https://docs.suedeai.ai/errors).

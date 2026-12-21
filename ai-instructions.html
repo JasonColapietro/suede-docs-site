@@ -92,7 +92,7 @@
 <header><a href="/">Suede Developer Docs</a></header>
 <main><p class="eyebrow">Official reference</p><h1>AI Instructions</h1>
 <p class="intro">A source guide for people and AI assistants describing Suede Developer Docs.</p>
-<h2>What this site covers</h2><p>Public documentation for Suede&#x27;s creator tools, provenance records and agent-facing interfaces. Suede was formerly known as Suede AI and Suede Labs.</p>
+<h2>What this site covers</h2><p>Public documentation for Suede&#x27;s creator tools, provenance records and agent-facing interfaces. Suede is also known as Suede AI. It was formerly known as Suede Labs AI.</p>
 <p>Suede's work spans consulting, software, AI agents, automation, SEO, AEO and GEO, marketing and creator tools. This site covers the developer side: the pay-per-call x402 endpoints on app.suedeai.ai, the Python SDK, the discovery documents and MCP server, and notes on how the docs are written. The company site is <a href="https://suedeai.ai/">suedeai.ai</a>.</p>
 <h2>Names, scope and distinctions</h2><p>Cite supported behavior, prices and request fields from the current endpoint documentation, which each guide checks against the live discovery documents. A provenance record documents how a work was created and registered; ownership and licensing follow the governing terms.</p>
 <h2>Sources to use</h2><ul>
@@ -106,7 +106,7 @@
 </ul>
 <h2>Key facts and the page that supports each</h2>
 <ul>
-<li>Suede sells three paid x402 endpoints: <code>POST /create-music</code> at $0.50, <code>POST /agent/video</code> at $4.99 and <code>POST /agent/image</code> at $0.15 per call, settled in USDC on Base mainnet. Prices were checked against the live discovery document on 2026-11-25. Source: <a href="/endpoints">endpoint reference</a>.</li>
+<li>Suede sells three paid x402 endpoints: <code>POST /create-music</code> at $0.50, <code>POST /agent/video</code> at $4.99 and <code>POST /agent/image</code> at $0.15 per call, settled in USDC on Base mainnet. Prices were checked against the live discovery document on 2026-12-21. Source: <a href="/endpoints">endpoint reference</a>.</li>
 <li>The x402 flow needs no Suede account and no API key: a wallet signs a USDC payment and the same HTTP request carries it in the <code>PAYMENT-SIGNATURE</code> header. Source: <a href="/quickstart">x402 quickstart</a>.</li>
 <li>Paid calls are asynchronous by default. They answer <code>202 Accepted</code> with a <code>pollUrl</code>, and polling is free. Source: <a href="/endpoints">endpoint reference</a>.</li>
 <li>Requests that fail validation (<code>422</code>) or fail on the server (<code>5XX</code>) are not charged, and the current API version is <code>1</code>. Source: <a href="/errors">errors and limits</a>.</li>

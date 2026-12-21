@@ -482,11 +482,11 @@ for (const unsafe of [/Forbes contributor/i, /founded by/i, /20 paid x402 endpoi
 }
 assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
 
-// The company is "Suede" (owner direction, 2026-11-21). "Suede AI" and "Suede
-// Labs" appear in served files only in the Organization's alternateName, the
+// The company is "Suede", also known as "Suede AI" (owner direction,
+// 2026-12-21). "Suede AI" and "Suede Labs" appear in served files only in the Organization's alternateName, the
 // one alias line per discovery file, and the verbatim third-party text below.
 {
-  const ALIAS_LINE = "Suede was formerly known as Suede AI and Suede Labs.";
+  const ALIAS_LINE = "Suede is also known as Suede AI. It was formerly known as Suede Labs AI.";
   const ALLOWED = [
     // Business Insider headline, quoted verbatim.
     "Opens Suede Labs AI's Long-Awaited SEO Cohort",
@@ -509,6 +509,8 @@ assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
       for (const match of line.matchAll(/\bsuede (?:ai|labs)\b/gi)) hits.push(`${file}:${i + 1}: ${match[0]}`);
     });
   }
+  // The November rename once turned these into ["Suede","Suede","Suede"].
+  assert.match(readFileSync(join(root, "index.html"), "utf8"), /"alternateName":\s*\[\s*"Suede AI",\s*"Suede Labs AI",\s*"Suede Labs"\s*\]/, "the Organization must list Suede AI, Suede Labs AI and Suede Labs");
   assert.deepEqual(hits, [], `public copy must call the company Suede:\n${hits.join("\n")}`);
 }
 
