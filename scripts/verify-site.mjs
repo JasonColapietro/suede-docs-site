@@ -13,7 +13,9 @@ const llms = readFileSync(join(root, "llms.txt"), "utf8");
 
 const expected = {
   canonical: "https://docs.suedeai.ai/",
-  title: "x402 API Docs: Pay-Per-Call AI Media APIs | Suede",
+  // Owner naming rule 2 (2026-12-21): the home title names the company in the
+  // label form, "Suede (Suede AI)".
+  title: "x402 API Docs: Pay-Per-Call AI Media APIs | Suede (Suede AI)",
   description:
     "x402 API docs for Suede's pay-per-call AI music, video and image APIs. Pay in USDC on Base with no API key. Quickstart, endpoints, Python SDK and MCP.",
   h1: "x402 API docs for pay-per-call AI music, video and image generation",
@@ -44,6 +46,7 @@ const canonical = links.find((item) => item.rel === "canonical")?.href;
 
 assert.equal(title, expected.title, "SEO title must match the concise docs intent");
 assert.ok(title.length <= 60, `SEO title is ${title.length} characters; maximum is 60`);
+assert.ok(title.endsWith("| Suede (Suede AI)"), "the home title names the company as Suede (Suede AI)");
 assert.equal(metaContent("description"), expected.description);
 assert.ok(expected.description.length <= 160);
 assert.equal(canonical, expected.canonical);
@@ -324,7 +327,7 @@ for (const page of DOCS_PAGES) {
   assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${page.file} is missing from sitemap.xml`);
   assert.ok(llms.includes(`(${url})`), `${page.file} is missing from llms.txt`);
   assert.ok(SEO_KEYWORDS[page.file], `${page.file} must have a keywords map entry`);
-  assert.match(source, /Built by Suede in West Palm Beach, Florida\./, `${page.file} needs the Suede footer block`);
+  assert.match(source, /Built by Suede \(Suede AI\) in West Palm Beach, Florida\./, `${page.file} needs the Suede footer block`);
   for (const match of source.matchAll(/href="(\/[^"#]*)"/g)) {
     const target = match[1];
     assert.ok(/\.(ico|png)$/.test(target) || ownPaths.has(target), `${page.file} links ${target}, which is not a page on this site`);
@@ -487,9 +490,13 @@ assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
 // appear in served files only in the Organization's alternateName (exactly
 // ["Suede AI", "Suede Labs"]), the one alias line per discovery file, and the
 // verbatim third-party text below. The search practice is Suede SEO, never
-// "Suede AI SEO".
+// "Suede AI SEO". Owner naming rule 2 (2026-12-21) puts Suede AI in the home
+// title and the footer, always after Suede, in one of two exact forms: the
+// label form "Suede (Suede AI)" and the sentence form "Suede (also known as
+// Suede AI)". Any other spelling still fails.
 {
   const ALIAS_LINE = "Suede is also known as Suede AI and Suede Labs.";
+  const NAME_FORMS = ["Suede (Suede AI)", "Suede (also known as Suede AI)"];
   const ALLOWED = [
     // Business Insider headline, quoted verbatim.
     "Opens Suede Labs AI's Long-Awaited SEO Cohort",
@@ -504,6 +511,19 @@ assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
       if (entry.isDirectory()) return ["endpoints", "notes"].includes(rel) ? served(rel) : [];
       return /\.(html|txt|xml|svg|json)$/.test(entry.name) ? [rel] : [];
     });
+  // Masks the allowed places, then returns [line, match] for every other
+  // "Suede AI" or "Suede Labs".
+  const otherNames = (source) => {
+    let text = source.replace(/"alternateName":\s*\[[^\]]*\]/g, (m) => m.replace(/[^\n]/g, " "));
+    for (const literal of [ALIAS_LINE, ...NAME_FORMS, ...ALLOWED]) text = text.split(literal).join(" ".repeat(literal.length));
+    return text.split("\n").flatMap((line, i) => [...line.matchAll(/\bsuede (?:ai|labs)\b/gi)].map((match) => [i + 1, match[0]]));
+  };
+  for (const ok of ["Built by Suede (Suede AI) in West Palm Beach.", "Suede (also known as Suede AI), founded in 2024, builds agents."]) {
+    assert.deepEqual(otherNames(ok), [], `the name guard must accept ${JSON.stringify(ok)}`);
+  }
+  for (const wrong of ["Suede AI (Suede)", "Suede / Suede AI", "Suede, aka Suede AI", "Built by Suede AI", "Suede (Suede AI SEO)", "Suede (Suede Labs)"]) {
+    assert.notDeepEqual(otherNames(wrong), [], `the name guard must reject ${JSON.stringify(wrong)}`);
+  }
   const hits = [];
   for (const file of served("")) {
     const source = readFileSync(join(root, file), "utf8");
@@ -515,15 +535,18 @@ assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
       const window = source.slice(Math.max(0, match.index - 80), match.index + match[0].length + 80);
       assert.ok(!/\bSuede[ \u00a0](?:AI|Labs)\b/i.test(window), `${file} calls a current name former: ...${window.replace(/\s+/g, " ")}...`);
     }
-    let text = source.replace(/"alternateName":\s*\[[^\]]*\]/g, (m) => m.replace(/[^\n]/g, " "));
-    for (const literal of [ALIAS_LINE, ...ALLOWED]) text = text.split(literal).join(" ".repeat(literal.length));
-    text.split("\n").forEach((line, i) => {
-      for (const match of line.matchAll(/\bsuede (?:ai|labs)\b/gi)) hits.push(`${file}:${i + 1}: ${match[0]}`);
-    });
+    otherNames(source).forEach(([line, name]) => hits.push(`${file}:${line}: ${name}`));
   }
   // The November rename once turned these into ["Suede","Suede","Suede"].
   assert.match(readFileSync(join(root, "index.html"), "utf8"), /"alternateName":\s*\[\s*"Suede AI",\s*"Suede Labs"\s*\]/, "the Organization must list exactly Suede AI and Suede Labs");
   assert.deepEqual(hits, [], `public copy must call the company Suede:\n${hits.join("\n")}`);
+  // Every page footer credits the company in the label form, once.
+  for (const file of served("").filter((f) => f.endsWith(".html"))) {
+    const source = readFileSync(join(root, file), "utf8");
+    if (!source.includes('class="built-by"')) continue;
+    assert.equal(source.split("Built by Suede (Suede AI) in West Palm Beach, Florida.").length - 1, 1, `${file} footer must read "Built by Suede (Suede AI) in West Palm Beach, Florida." once`);
+    assert.ok(!/Built by Suede in /.test(source), `${file} footer credits bare Suede; write "Built by Suede (Suede AI)"`);
+  }
 }
 
 {
