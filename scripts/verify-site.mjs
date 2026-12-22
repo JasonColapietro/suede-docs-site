@@ -482,17 +482,22 @@ for (const unsafe of [/Forbes contributor/i, /founded by/i, /20 paid x402 endpoi
 }
 assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
 
-// The company is "Suede", also known as "Suede AI" (owner direction,
-// 2026-12-21). "Suede AI" and "Suede Labs" appear in served files only in the Organization's alternateName, the
-// one alias line per discovery file, and the verbatim third-party text below.
+// The company is "Suede", also known as "Suede AI" and "Suede Labs" (owner
+// naming rules, 2026-12-21): both are current names, never "formerly". They
+// appear in served files only in the Organization's alternateName (exactly
+// ["Suede AI", "Suede Labs"]), the one alias line per discovery file, and the
+// verbatim third-party text below. The search practice is Suede SEO, never
+// "Suede AI SEO".
 {
   const ALIAS_LINE = "Suede is also known as Suede AI and Suede Labs.";
   const ALLOWED = [
     // Business Insider headline, quoted verbatim.
     "Opens Suede Labs AI's Long-Awaited SEO Cohort",
-    // The Manifest's directory listing name.
-    "Suede AI SEO ranked",
   ];
+  for (const file of ["llms.txt", "llms-full.txt", "ai-instructions.html"]) {
+    const count = readFileSync(join(root, file), "utf8").split(ALIAS_LINE).length - 1;
+    assert.equal(count, 1, `${file} must carry the alias line exactly once`);
+  }
   const served = (dir) =>
     readdirSync(join(root, dir), { withFileTypes: true }).flatMap((entry) => {
       const rel = dir ? `${dir}/${entry.name}` : entry.name;
@@ -503,6 +508,13 @@ assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
   for (const file of served("")) {
     const source = readFileSync(join(root, file), "utf8");
     assert.ok(source.split(ALIAS_LINE).length <= 2, `${file} repeats the alias line`);
+    assert.ok(!/"alternateName":\s*\[[^\]]*"Suede Labs AI"/.test(source), `${file} lists Suede Labs AI as an alternate name; the alternate names are Suede AI and Suede Labs`);
+    assert.ok(!/\bSuede[ \u00a0]AI[ \u00a0]SEO\b/i.test(source), `${file} says Suede AI SEO; the practice is Suede SEO`);
+    // Match the keyword, then inspect a ~160-character window around it.
+    for (const match of source.matchAll(/\b(?:formerly|former names?|previously)\b/gi)) {
+      const window = source.slice(Math.max(0, match.index - 80), match.index + match[0].length + 80);
+      assert.ok(!/\bSuede[ \u00a0](?:AI|Labs)\b/i.test(window), `${file} calls a current name former: ...${window.replace(/\s+/g, " ")}...`);
+    }
     let text = source.replace(/"alternateName":\s*\[[^\]]*\]/g, (m) => m.replace(/[^\n]/g, " "));
     for (const literal of [ALIAS_LINE, ...ALLOWED]) text = text.split(literal).join(" ".repeat(literal.length));
     text.split("\n").forEach((line, i) => {
@@ -510,7 +522,7 @@ assert.ok(!/\u2014/.test(llmsFull), "llms-full.txt must not contain em dashes");
     });
   }
   // The November rename once turned these into ["Suede","Suede","Suede"].
-  assert.match(readFileSync(join(root, "index.html"), "utf8"), /"alternateName":\s*\[\s*"Suede AI",\s*"Suede Labs AI",\s*"Suede Labs"\s*\]/, "the Organization must list Suede AI, Suede Labs AI and Suede Labs");
+  assert.match(readFileSync(join(root, "index.html"), "utf8"), /"alternateName":\s*\[\s*"Suede AI",\s*"Suede Labs"\s*\]/, "the Organization must list exactly Suede AI and Suede Labs");
   assert.deepEqual(hits, [], `public copy must call the company Suede:\n${hits.join("\n")}`);
 }
 
